@@ -7,7 +7,7 @@ public enum FormaPagamento {
     PIX("PIX", BigDecimal.ZERO),
     DINHEIRO("DINHEIRO", BigDecimal.ZERO),
     CARTAO_CREDITO("CARTÃO DE CRÉDITO", new BigDecimal("0.015")),
-    CARTAO_DEBITO("CARTÃO DE DÉBITO", new BigDecimal((0.035)));
+    CARTAO_DEBITO("CARTÃO DE DÉBITO", new BigDecimal(("0.035")));
 
     private final String descricao;
     private final BigDecimal taxa;
@@ -23,7 +23,7 @@ public enum FormaPagamento {
             throw new IllegalArgumentException("O valor base deve ser maior ou igual a zero.");
         }
 
-        BigDecimal valorTaxa = taxa.multiply(this.taxa);
+        BigDecimal valorTaxa = valorBase.multiply(this.taxa);
 
         // setScale: define quantas casas decimais o numero vai ter
         return valorBase.add(valorTaxa).setScale(2, RoundingMode.HALF_UP);
