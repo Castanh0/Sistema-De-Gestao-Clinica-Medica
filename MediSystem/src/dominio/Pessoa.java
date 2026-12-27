@@ -16,7 +16,7 @@ public class Pessoa {
         setEndereco(endereco);
     }
 
-    public int calculoIdade(){
+    public int calcularIdade(){
         LocalDate agora = LocalDate.now();
         Period calculandoIdade = Period.between(this.dataNascimento, agora);
         int idade = calculandoIdade.getYears();
@@ -64,7 +64,7 @@ public class Pessoa {
                 soma += num * (10 - i);
             }
             int resto = 11 - (soma % 11);
-            int primeiroDigito = (resto >- 10) ? 0 : resto;
+            int primeiroDigito = (resto >= 10) ? 0 : resto;
 
             soma = 0;
             for (int i = 0; i < 10; i++) {
@@ -103,7 +103,7 @@ public class Pessoa {
                 "Nome: " + getNome() + "\n" +
                 "Cpf: " + getCpf() + "\n" +
                 "Data Nascimento: " + getDataNascimento() + "\n" +
-                "Idade: " + calculoIdade() + "\n" +
+                "Idade: " + calcularIdade() + "\n" +
                 "Endereço: " + getEndereco();
     }
 
