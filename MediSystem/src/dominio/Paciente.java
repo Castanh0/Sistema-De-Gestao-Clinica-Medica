@@ -6,26 +6,29 @@ import java.util.List;
 
 public class Paciente extends Pessoa{
     private String numeroProntuario;
-    private List<Consulta_OBS_PRECISA_TERMINAR> historicoConsulta;
+    private List<Consulta> historicoConsulta;
 
     public Paciente(String nome,
                     String cpf,
                     LocalDate dataNascimento,
                     Endereco endereco,
                     String numeroProntuario,
-                    List<Consulta_OBS_PRECISA_TERMINAR> historicoConsulta) {
+                    List<Consulta> historicoConsulta) {
 
         super(nome, cpf, dataNascimento, endereco);
-        this.numeroProntuario = validarNaoNulo(numeroProntuario, "O número do prontuário não pode ser nulo.");
+        setNumeroProntuario(numeroProntuario);
         this.historicoConsulta = new ArrayList<>();
     }
 
-    public void adicionarConsultaAoHistorico(Consulta_OBS_PRECISA_TERMINAR consulta){
+    public void adicionarConsultaAoHistorico(Consulta consulta){
+        if (consulta == null){
+            throw new IllegalArgumentException("Não é possivel adicionar nenhuma consulta, pois, ela está nula");
+        }
         this.historicoConsulta.add(consulta);
     }
 
     public void exibindoHistorio(){
-        for (Consulta_OBS_PRECISA_TERMINAR consulta : this.historicoConsulta){
+        for (Consulta consulta : this.historicoConsulta){
             System.out.println(consulta);
         }
     }
@@ -37,16 +40,26 @@ public class Paciente extends Pessoa{
         return valor;
     }
 
+    @Override
+    public String toString() {
+        return "=== DADOS DO PACIENTE ===" + "\n" +
+                "Nome: " + getNome() + "\n" +
+                "Cpf: " + getCpf() + "\n" +
+                "Data Nascimento: " + getDataNascimento() + "\n" +
+                "Endereço: " + getEndereco().toString() + "\n" +
+                "Número Prontuário: " + getNumeroProntuario() + "\n" +
+                "Historico de Consulta: " + getHistoricoConsulta();
+    }
 
     public String getNumeroProntuario() {
         return numeroProntuario;
     }
 
     public void setNumeroProntuario(String numeroProntuario) {
-        this.numeroProntuario = numeroProntuario;
+        this.numeroProntuario = validarNaoNulo(numeroProntuario, "O número do prontuário não pode ser nulo.");
     }
 
-    public List<Consulta_OBS_PRECISA_TERMINAR> getHistoricoConsulta() {
+    public List<Consulta> getHistoricoConsulta() {
         return List.copyOf(this.historicoConsulta);
     }
 }
