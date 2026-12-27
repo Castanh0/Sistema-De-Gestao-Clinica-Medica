@@ -38,27 +38,24 @@ public class Endereco {
                 "CEP: " + getCep();
     }
 
-    public void validarCamposObrigatorios(String descricao, String mensagemErro){
-        if (descricao == null
-                || descricao.isBlank()) {
+    public void validarCamposObrigatorios(String descricao, String mensagemErro) {
+        if (descricao == null || descricao.isBlank()) {
             throw new IllegalArgumentException(mensagemErro);
         }
     }
 
-    public String validarCEP(String valor, String mensagemErro){
-
-        if ((valor == null)
-                || valor.isBlank()){
+    public String validarCEP(String valor, String mensagemErro) {
+        if (valor == null || valor.isBlank()) {
             throw new IllegalArgumentException(mensagemErro);
         }
 
-        String cepLimp = valor.replaceAll("\\D", "");
-
-        if (cepLimp.length() != 8){
-            throw new IllegalArgumentException(mensagemErro);
+        // Aceita 8 dígitos seguidos OU 5 dígitos + traço + 3 dígitos
+        if (!valor.matches("\\d{8}|\\d{5}-\\d{3}")) {
+            throw new IllegalArgumentException("CEP inválido. Use o formato 00000000 ou 00000-000.");
         }
 
-        return cepLimp.replaceAll("(\\d{5})(\\d{3})", "$1-$2");
+        String cepLimpo = valor.replace("-", "");
+        return cepLimpo.replaceAll("(\\d{5})(\\d{3})", "$1-$2");
     }
 
     public String getLogradouro() {
@@ -118,6 +115,6 @@ public class Endereco {
     }
 
     public void setCep(String cep) {
-        this.cep = validarCEP(cep, "O cep não pode ser nulo, vazio e tem que ter 8 digitos");;
+        this.cep = validarCEP(cep, "O cep não pode ser nulo ou estar vazio.");
     }
 }
